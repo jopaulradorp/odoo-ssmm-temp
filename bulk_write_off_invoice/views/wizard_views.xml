@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_account_move_write_off_wizard_form" model="ir.ui.view">
+        <field name="name">account.move.write.off.wizard.form</field>
+        <field name="model">account.move.write.off.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Write-Off">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="write_off_account_id" options="{'no_create': True}"/>
+                            <field name="journal_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="write_off_date"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Confirm Write-Off" name="action_write_off" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="z"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_account_move_write_off" model="ir.actions.act_window">
+        <field name="name">Bulk Write-Off</field>
+        <field name="res_model">account.move.write.off.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
